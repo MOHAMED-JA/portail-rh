@@ -134,13 +134,17 @@
   }
 
   /* ---------- Calcul ---------- */
+  /* Année des salaires calculés : l'année en cours (taux de CSS de l'année). */
+  var ANNEE = new Date().getFullYear();
   function entreeBrut(etat, r) {
     var e = E.versEntree(etat);
+    e.annee = ANNEE;
     e.montant = r.periode === "annuel" ? r.annuel.salaireBase : r.annuel.salaireBase / r.entree.nombreSalaires;
     return e;
   }
   function calculerEtat(etat) {
     var entree = E.versEntree(etat);
+    entree.annee = ANNEE;
     var inverse = null;
     if (etat.sens === "net") {
       inverse = C.calculerDepuisNet(entree, P);
@@ -236,7 +240,7 @@
     $("leg-cnss-pct").textContent = pct(r.indicateurs.tauxCotisations) + " de cotisations";
     /* Le taux marginal est celui de l'année entière : l'impôt se calcule sur le revenu annuel cumulé (primes comprises). */
     $("leg-irpp-pct").textContent = base.irpp > 0 ? "taux marginal " + pct(r.indicateurs.tauxMarginalIrpp) : "aucun impôt";
-    $("leg-css-pct").textContent = m.indicateurs.cssDispense ? "dispensé (petit revenu)" : pct(P.css.taux) + " du revenu imposable";
+    $("leg-css-pct").textContent = m.indicateurs.cssDispense ? "dispensé (petit revenu)" : pct(m.tauxCss) + " du revenu imposable";
 
     var sup = $("supplement");
     if (mensuel && v.supplementaires > 0) {

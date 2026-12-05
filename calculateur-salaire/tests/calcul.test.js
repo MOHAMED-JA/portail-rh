@@ -339,3 +339,14 @@ test("Coût employeur : charges légales, fiche habituelle et autres charges de 
   proche(rep.caisse.dontComplementaire, 2640, "protection complémentaire dans la répartition");
   proche(rep.salarie.part + rep.caisse.part + rep.etat.part, 1, "répartition complète", 1e-9);
 });
+
+test("CSS par année : 0,5 % pour 2026 (LF 2026, art. 87), 1 % ensuite sans nouvelle prorogation", () => {
+  assert.equal(C.tauxCss(P, 2026), 0.005);
+  assert.equal(C.tauxCss(P, 2027), 0.01);
+  const e = { montant: 3000, periode: "mensuel", secteur: "prive" };
+  const a26 = C.calculerDepuisBrut(Object.assign({ annee: 2026 }, e), P);
+  const a27 = C.calculerDepuisBrut(Object.assign({ annee: 2027 }, e), P);
+  proche(a26.annuel.css, a26.annuel.revenuImposable * 0.005, "CSS 2026");
+  proche(a27.annuel.css, a27.annuel.revenuImposable * 0.01, "CSS 2027");
+  assert.equal(C.calculerDepuisBrut(e, P).annee, P.annee);
+});
