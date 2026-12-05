@@ -236,7 +236,7 @@
     $("leg-cnss-pct").textContent = pct(r.indicateurs.tauxCotisations) + " de cotisations";
     /* Le taux marginal est celui de l'année entière : l'impôt se calcule sur le revenu annuel cumulé (primes comprises). */
     $("leg-irpp-pct").textContent = base.irpp > 0 ? "taux marginal " + pct(r.indicateurs.tauxMarginalIrpp) : "aucun impôt";
-    $("leg-css-pct").textContent = m.indicateurs.cssDispense ? "dispensé (petit revenu)" : pct(P.css.taux) + " du revenu imposable";
+    $("leg-css-pct").textContent = m.indicateurs.cssDispense ? "dispensé (petit revenu)" : pct(m.tauxCss) + " du revenu imposable";
 
     var sup = $("supplement");
     if (mensuel && v.supplementaires > 0) {

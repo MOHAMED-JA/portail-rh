@@ -190,11 +190,15 @@
 
     /* ---------------------------------------------------------------
      * Contribution sociale de solidarité (CSS) — personnes physiques
-     * Calcul : taux × revenu net imposable annuel (barème majoré d'un demi-point).
+     * Calcul : taux × revenu net imposable annuel.
+     * Taux normal : 1 % (barème majoré d'un point). Taux réduit à 0,5 % pour
+     * les seuls salaires de 2026 (LF 2026, art. 87) : sans nouvelle
+     * prorogation, retour à 1 % au 1er janvier 2027.
      * Dispense : salariés dont le revenu net imposable annuel ≤ seuil.
      * ------------------------------------------------------------- */
     css: {
-      taux: 0.005,
+      taux: 0.01,
+      tauxParAnnee: { 2026: 0.005 },
       seuilDispense: 5000,
       source: "Loi n° 2017-66 (LF 2018), art. 53 ; décret-loi n° 2022-79 (LF 2023), art. 22 ; loi n° 2025-17 (LF 2026), art. 87 et note DGELF de janvier 2026 ; dispense : loi n° 2019-78 (LF 2020), art. 39"
     },

@@ -58,6 +58,12 @@
     return Math.min(Math.max(n, v.minimum), v.maximum);
   }
 
+  /* Taux de la CSS d'une année : taux réduit prévu pour cette année par une loi de finances, sinon taux normal. */
+  function tauxCss(params, annee) {
+    var r = params.css.tauxParAnnee || {};
+    return Object.prototype.hasOwnProperty.call(r, annee) ? r[annee] : params.css.taux;
+  }
+
   function normaliser(entree, params) {
     var e = entree || {};
     var facteur = e.periode === "annuel" ? 1 : params.moisParAn;
@@ -69,7 +75,10 @@
     var secteur = params.regimes[e.secteur] ? e.secteur : params.regimeParDefaut;
     var nombreSalaires = nombreDeSalaires(e, params);
 
+    var annee = Math.round(Number(e.annee));
     return {
+      /* Année des salaires : décide du taux de CSS (par défaut, l'année des paramètres). */
+      annee: annee >= 2000 && annee <= 2100 ? annee : params.annee,
       periode: e.periode === "annuel" ? "annuel" : "mensuel",
       secteur: secteur,
       facteur: facteur,
@@ -189,7 +198,8 @@
 
     /* 5. Contribution sociale de solidarité */
     var cssDispense = revenuImposable <= p.css.seuilDispense;
-    var css = cssDispense ? 0 : revenuImposable * p.css.taux;
+    var tauxCssAnnee = tauxCss(p, e.annee);
+    var css = cssDispense ? 0 : revenuImposable * tauxCssAnnee;
 
     /* 6. Net */
     var retenues = cotisations + irpp + css;
@@ -220,7 +230,8 @@
     var chargesPatronales = somme(employeurLignes, "montant");
 
     return {
-      annee: p.annee,
+      annee: e.annee,
+      tauxCss: tauxCssAnnee,
       periode: e.periode,
       secteur: e.secteur,
       regime: { libelle: regime.libelle, caisse: regime.caisse },
@@ -532,6 +543,7 @@
     calculerDepuisBrut: calculerDepuisBrut,
     calculerDepuisNet: calculerDepuisNet,
     calculerImpotBareme: calculerImpotBareme,
+    tauxCss: tauxCss,
     versMensuel: versMensuel,
     arrondiMillime: arrondiMillime
   };
