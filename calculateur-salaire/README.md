@@ -1,4 +1,4 @@
-# Calculateur de salaire brut ⇄ net — Tunisie 2026
+# Calculateur de salaire brut ⇄ net — Tunisie 2027
 
 Application web statique (HTML, CSS, JavaScript, sans étape de construction)
 qui calcule :
@@ -69,12 +69,12 @@ confirme que le net recalculé à partir du brut trouvé est égal au net saisi.
 
 ## Règles appliquées
 
-Paramètres de l'année **2026**, vérifiés le **6 octobre 2026**.
+Paramètres de l'année **2027**, vérifiés le **1er janvier 2027**.
 Secteur privé : régime des salariés non agricoles (CNSS). Secteur public :
 agents de l'État, des collectivités locales et des établissements publics
 (CNRPS). Seules les cotisations diffèrent ; l'impôt est identique.
 
-| Élément | Valeur 2026 | Source |
+| Élément | Valeur 2027 | Source |
 |---|---|---|
 | CNSS salarié | 9,18 % du brut + 0,5 % fonds perte d'emploi = **9,68 %**, sans plafond | Loi n° 60-30 du 14/12/1960 et textes modificatifs ; loi n° 2024-48 du 09/12/2024 (LF 2025), art. 17 |
 | CNSS employeur | 16,57 % + 0,5 % = **17,07 %** | Mêmes textes |
@@ -87,9 +87,9 @@ agents de l'État, des collectivités locales et des établissements publics
 | Enfant handicapé | **2 000 DT/an**, sans condition d'âge ni de rang | Code IRPP-IS, art. 40-III ; LF 2018, art. 55 |
 | Parent à charge | **5 %** du revenu net, plafonné à **450 DT** par parent (2 au plus) | Code IRPP-IS, art. 40-IV ; loi n° 2019-78 (LF 2020), art. 41 |
 | Barème IRPP annuel | 0 % jusqu'à 5 000 ; 15 % jusqu'à 10 000 ; 25 % jusqu'à 20 000 ; 30 % jusqu'à 30 000 ; 33 % jusqu'à 40 000 ; 36 % jusqu'à 50 000 ; 38 % jusqu'à 70 000 ; **40 %** au-delà | Code IRPP-IS, art. 44 ; loi n° 2024-48 (LF 2025) |
-| Contribution sociale de solidarité (CSS) | **0,5 %** du revenu net imposable ; dispense si ce revenu ≤ **5 000 DT/an** | Loi n° 2017-66 (LF 2018), art. 53 ; décret-loi n° 2022-79 (LF 2023), art. 22 ; loi n° 2025-17 (LF 2026), art. 87 et note DGELF de janvier 2026 ; dispense : loi n° 2019-78 (LF 2020), art. 39 |
+| Contribution sociale de solidarité (CSS) | **1 %** du revenu net imposable (0,5 % pour les salaires de 2023 à 2026) ; dispense si ce revenu ≤ **5 000 DT/an** | Loi n° 2017-66 (LF 2018), art. 53 ; décret-loi n° 2022-79 (LF 2023), art. 22 ; loi n° 2025-17 (LF 2026), art. 87 et note DGELF de janvier 2026 ; taux réduit non prorogé par la loi n° 2026-22 du 10/12/2026 (LF 2027) ; dispense : loi n° 2019-78 (LF 2020), art. 39 |
 | Coût employeur privé (indicatif) | Accidents du travail selon l'activité (0,5 % par défaut, modifiable) ; TFP 2 % (1 % industries manufacturières) ; FOPROLOS 1 % | Décret n° 95-538 ; loi n° 77-54 du 03/08/1977 |
-| SMIG (repère d'affichage) | 554,736 DT/mois (48 h) ; 470,251 DT/mois (40 h) | Décret n° 2026-67, JORT du 30/04/2026 |
+| SMIG (repère d'affichage) | 582,400 DT/mois (48 h) ; 493,304 DT/mois (40 h) | Décret n° 2026-67, JORT du 30/04/2026 |
 
 ### Sources consultées
 
@@ -113,6 +113,8 @@ agents de l'État, des collectivités locales et des établissements publics
   l'article 87 de la LF 2026 et la note de la DGELF la **maintiennent à 0,5 %**
   pour les personnes physiques. C'est la règle retenue (validée par le
   propriétaire du projet).
+- **CSS 2027.** La loi n° 2026-22 du 10/12/2026 (LF 2027) ne proroge pas le
+  taux réduit : retour à **1 %** au 1er janvier 2027.
 - **Anciens montants.** Certaines pages citent encore 150 DT (chef de famille),
   90/75/60/45 DT (enfants), 1 200 DT (enfant handicapé) ou 150 DT (parent) : ce
   sont des montants antérieurs aux LF 2014, 2018 et 2020.
