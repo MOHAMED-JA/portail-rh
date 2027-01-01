@@ -6,7 +6,9 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const P = require("../config/parametres.js");
+const P27 = require("../config/parametres.js");
+/* Exemples calculés à la main sur l'année 2026 (CSS à 0,5 %) : le moteur reçoit ces paramètres de 2026, quelle que soit l'année en cours. */
+const P = Object.assign({}, P27, { annee: 2026 });
 const C = require("../js/calcul.js");
 const E = require("../js/etat.js");
 

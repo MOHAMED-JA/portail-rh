@@ -14,8 +14,8 @@
   "use strict";
 
   var PARAMETRES = {
-    annee: 2026,
-    dateVerification: "2026-10-06",
+    annee: 2027,
+    dateVerification: "2027-01-01",
     devise: "DT",
     moisParAn: 12,
 
@@ -191,16 +191,16 @@
     /* ---------------------------------------------------------------
      * Contribution sociale de solidarité (CSS) — personnes physiques
      * Calcul : taux × revenu net imposable annuel.
-     * Taux normal : 1 % (barème majoré d'un point). Taux réduit à 0,5 % pour
-     * les seuls salaires de 2026 (LF 2026, art. 87) : sans nouvelle
-     * prorogation, retour à 1 % au 1er janvier 2027.
+     * Taux normal : 1 % (barème majoré d'un point). Taux réduit à 0,5 % de
+     * 2023 à 2025 (LF 2023, art. 22), puis pour 2026 (LF 2026, art. 87).
+     * La LF 2027 ne le proroge pas : 1 % depuis le 1er janvier 2027.
      * Dispense : salariés dont le revenu net imposable annuel ≤ seuil.
      * ------------------------------------------------------------- */
     css: {
       taux: 0.01,
-      tauxParAnnee: { 2026: 0.005 },
+      tauxParAnnee: { 2023: 0.005, 2024: 0.005, 2025: 0.005, 2026: 0.005 },
       seuilDispense: 5000,
-      source: "Loi n° 2017-66 (LF 2018), art. 53 ; décret-loi n° 2022-79 (LF 2023), art. 22 ; loi n° 2025-17 (LF 2026), art. 87 et note DGELF de janvier 2026 ; dispense : loi n° 2019-78 (LF 2020), art. 39"
+      source: "Loi n° 2017-66 (LF 2018), art. 53 ; décret-loi n° 2022-79 (LF 2023), art. 22 ; loi n° 2025-17 (LF 2026), art. 87 et note DGELF de janvier 2026 ; taux réduit non prorogé par la loi n° 2026-22 (LF 2027) ; dispense : loi n° 2019-78 (LF 2020), art. 39"
     },
 
     /* ---------------------------------------------------------------
@@ -217,9 +217,9 @@
 
     /* Repères (affichage seulement, n'interviennent pas dans le calcul) */
     reperes: {
-      smigMensuel48h: 554.736,
-      smigMensuel40h: 470.251,
-      smigSource: "Décret n° 2026-67 (JORT du 30/04/2026), effet au 01/01/2026"
+      smigMensuel48h: 582.4,
+      smigMensuel40h: 493.304,
+      smigSource: "Décret n° 2026-67 (JORT du 30/04/2026), effet au 01/01/2027"
     }
   };
 

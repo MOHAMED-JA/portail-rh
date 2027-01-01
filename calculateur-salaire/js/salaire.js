@@ -67,7 +67,7 @@
 
   $("taux-at").value = nbsp(fSaisie.format(P.employeur.accidentTravail.tauxParDefaut * 100));
   doc.querySelectorAll("[data-annee]").forEach(function (el) { el.textContent = String(P.annee); });
-  $("date-verif").textContent = new Date(P.dateVerification + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  $("date-verif").textContent = new Date(P.dateVerification + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ");
 
   function lireEtat() {
     var at = lireMontant($("taux-at").value);
